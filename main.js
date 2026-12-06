@@ -13,8 +13,10 @@ const DESPACHOS = [
   {
     id: 'aco', nombre: 'ACO', cx: -4, tinte: 0xf6d9cf, suelo: ['#d9a98f', '#cf9c82'], acento: '#c2452d',
     colgado: [
-      { tipo: 'pieza', pintar: piezaFormula, x: -0.75, ancho: 0.95, alto: 0.95 },
-      { tipo: 'pieza', pintar: piezaPersonas, x: 0.55, ancho: 0.95, alto: 0.95 },
+      // Piezas reales de la ACO (historias de los workshops de noviembre de 2026)
+      { tipo: 'imagen', archivo: 'piezas/aco-historia-workshop-hoy.png', x: -0.8, ancho: 0.78, alto: 1.387 },
+      { tipo: 'imagen', archivo: 'piezas/aco-historia-ultimas-plazas.png', x: 0.25, ancho: 0.78, alto: 1.387 },
+      { tipo: 'pieza', pintar: piezaFormula, x: 1.08, ancho: 0.6, alto: 0.6 },
     ],
   },
   {
@@ -426,16 +428,20 @@ async function colgar(despacho) {
   caja(3.1, 1.55, 0.04, 0xb98d5e, despacho.cx, 1.6, -4 + GROSOR / 2 + 0.02);
   caja(3.2, 1.65, 0.02, 0x7a5a3a, despacho.cx, 1.6, -4 + GROSOR / 2 + 0.005);
   for (const item of despacho.colgado) {
-    let lienzo;
+    let textura;
     if (item.tipo === 'md') {
       const md = await fetch(item.archivo, { cache: 'no-store' }).then((r) => r.text());
-      lienzo = pintarMarkdown(md, item.archivo, despacho.acento);
+      textura = texturaFina(pintarMarkdown(md, item.archivo, despacho.acento));
+    } else if (item.tipo === 'imagen') {
+      textura = await new THREE.TextureLoader().loadAsync(item.archivo);
+      textura.colorSpace = THREE.SRGBColorSpace;
+      textura.anisotropy = renderer.capabilities.getMaxAnisotropy();
     } else {
-      lienzo = item.pintar();
+      textura = texturaFina(item.pintar());
     }
     const hoja = new THREE.Mesh(
       new THREE.PlaneGeometry(item.ancho, item.alto),
-      new THREE.MeshBasicMaterial({ map: texturaFina(lienzo) })
+      new THREE.MeshBasicMaterial({ map: textura })
     );
     hoja.position.set(despacho.cx + item.x, 1.6, -4 + GROSOR / 2 + 0.05);
     hoja.userData.tipo = 'colgado';
