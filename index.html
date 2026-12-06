@@ -7,7 +7,7 @@
   <style>
     html, body { margin: 0; height: 100%; overflow: hidden; background: #E3DED5; font-family: "Segoe UI", Roboto, sans-serif; }
     canvas { display: block; touch-action: none; }
-    #barra { position: fixed; left: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 10; }
+    #barra { position: fixed; left: 16px; bottom: 84px; display: flex; gap: 8px; z-index: 10; }
     #barra { flex-wrap: wrap; right: 16px; }
     #barra a { border: 1px solid #153194; background: #153194; color: #fbfaf6; padding: 10px 14px; font-size: 14px; text-decoration: none; }
     #barra button { border: 1px solid #1a1a1a; background: #fbfaf6; color: #1a1a1a; padding: 10px 14px; font-size: 14px; cursor: pointer; }
@@ -23,10 +23,9 @@
   </script>
 </head>
 <body>
-  <div id="ayuda">Arrastra para girar. Toca el documento para leerlo. Toca una agente para mandarla a trabajar o a descansar.</div>
+  <div id="ayuda">Arrastra para girar. Toca lo que hay colgado para verlo de cerca. Toca una agente para mandarla a su despacho o de vuelta a la sala.</div>
   <div id="barra">
     <button id="btn-general">Vista general</button>
-    <button id="btn-leer">Leer el documento</button>
     <a id="btn-visor">Verla en tu espacio</a>
   </div>
   <script type="module" src="./main.js"></script>
