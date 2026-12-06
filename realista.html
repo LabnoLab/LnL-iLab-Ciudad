@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala realista - prueba</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #e9e6e0; font-family: "Segoe UI", Roboto, sans-serif; }
+    canvas { display: block; touch-action: none; }
+    #visor { position: fixed; left: 16px; bottom: 16px; border: 1px solid #1a1a1a; background: #ccff00; color: #1a1a1a; padding: 14px 18px; font-size: 16px; font-weight: bold; text-decoration: none; z-index: 10; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a id="visor">Verla en tu espacio</a>
+  <script type="module" src="./realista.js"></script>
+</body>
+</html>
